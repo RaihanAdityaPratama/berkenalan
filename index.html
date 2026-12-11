@@ -370,7 +370,7 @@
     <i data-lucide="music" id="musicIcon"></i>
   </button>
 
-  <!-- Audio Background (Ganti lagu.mp3 dengan file lagu pilihanmu di GitHub) -->
+  <!-- Audio Background -->
   <audio id="bgMusic" loop>
     <source src="lagu.mp3" type="audio/mpeg">
   </audio>
@@ -379,10 +379,9 @@
   <div id="hearts-container"></div>
 
   <div class="container">
-    <!-- Header Profil (Ganti Foto dengan GIF) -->
+    <!-- Header Profil -->
     <div class="header">
       <div class="avatar-wrapper">
-        <!-- Ubah link di bawah dengan link file GIF kamu (misal: "animasi.gif" atau link Giphy) -->
         <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZWY4andkdW53ZTdpcHQ4cTZ0Y3p5empraDMzaTFpZTlkMHZjYWRhMiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/kZqbBT64ECtjy/giphy.gif" alt="Avatar GIF" class="avatar-img">
         <div class="badge">♥</div>
       </div>
@@ -395,291 +394,18 @@
       <div class="progress-bar" id="progressBar"></div>
     </div>
 
-    <!-- 
-      FORM UTAMA (Kirim ke Formspree)
-      Ganti "YOUR_FORMSPREE_ID" dengan ID Formspree kamu sendiri!
-    -->
+    <!-- FORM UTAMA -->
     <form id="introForm" action="https://formspree.io/f/xaejeqzk" method="POST">
       
       <!-- PERTANYAAN 1: Nama -->
       <div class="step active" data-step="1">
         <label for="nama">1. Boleh tau nama / nama panggilan kamu siapa?</label>
-        <input type="text" name="Nama Pengunjung" id="nama" placeholder="Ketik nama kamu di sini..." required autocomplete="off">
+        <input type="text" name="Nama_Pengunjung" id="nama" placeholder="Ketik nama kamu di sini..." required autocomplete="off">
         <div class="button-group">
           <button type="button" class="btn btn-next" onclick="nextStep(1)">Lanjut 💖</button>
         </div>
       </div>
 
-      <!-- PERTANYAAN 2: Status Pacar (Cabang Utama) -->
+      <!-- PERTANYAAN 2: Status Pacar -->
       <div class="step" data-step="2">
-        <label>2. Pertanyaan penting nih... Kamu udah punya pacar belum?</label>
-        <div class="options-grid">
-          <label class="option-card" onclick="selectOption(this, 'taken')">
-            <input type="radio" name="Status Hubungan" value="Udah punya pacar">
-            <div class="custom-radio"></div>
-            <span>🌹 Udah punya kok</span>
-          </label>
-          <label class="option-card" onclick="selectOption(this, 'single')">
-            <input type="radio" name="Status Hubungan" value="Belum punya">
-            <div class="custom-radio"></div>
-            <span>🌷 Belum punya</span>
-          </label>
-        </div>
-        <div class="button-group">
-          <button type="button" class="btn btn-prev" onclick="prevStep(2)">Kembali</button>
-          <button type="button" class="btn btn-next" onclick="nextStep(2)">Lanjut 💖</button>
-        </div>
-      </div>
-
-      <!-- ================= JALUR A: KALO UDAH PUNYA ================= -->
-      <div class="step" data-step="3-taken">
-        <label>3. Wah udah punya ya? Biasanya kalau weekend kegiatan serunya ngapain aja?</label>
-        <div class="options-grid">
-          <label class="option-card" onclick="selectOption(this)">
-            <input type="radio" name="Weekend (Taken)" value="Nongkrong / jalan-jalan keluar">
-            <div class="custom-radio"></div>
-            <span>☕ Nongkrong / jalan-jalan keluar ama pacar</span>
-          </label>
-          <label class="option-card" onclick="selectOption(this)">
-            <input type="radio" name="Weekend (Taken)" value="Quality time / maraton film">
-            <div class="custom-radio"></div>
-            <span>🎬 Quality time / maraton film</span>
-          </label>
-          <label class="option-card" onclick="selectOption(this)">
-            <input type="radio" name="Weekend (Taken)" value="Rebahan / istirahat di rumah">
-            <div class="custom-radio"></div>
-            <span>🛌 Rebahan / istirahat di rumah</span>
-          </label>
-        </div>
-        <div class="button-group">
-          <button type="button" class="btn btn-prev" onclick="prevStep('3-taken')">Kembali</button>
-          <button type="button" class="btn btn-next" onclick="nextStep('3-taken')">Lanjut 💖</button>
-        </div>
-      </div>
-
-      <div class="step" data-step="4-taken">
-        <label for="pesan-taken">4. Ada pesan atau salam buat yang bikin web ini?</label>
-        <textarea name="Pesan Tambahan" id="pesan-taken" placeholder="Tulis pesan santai..."></textarea>
-        <div class="button-group">
-          <button type="button" class="btn btn-prev" onclick="prevStep('4-taken')">Kembali</button>
-          <button type="submit" class="btn btn-next" style="background: linear-gradient(135deg, #ec4899, #db2777);">Kirim Jawaban ✨</button>
-        </div>
-      </div>
-
-      <!-- ================= JALUR B: KALO BELUM PUNYA (Lebih Mendalam) ================= -->
-      <div class="step" data-step="3-single">
-        <label for="tgl_lahir">3. Wah kebetulan banget! Boleh tau tanggal lahir kamu? di skip juga gapapa kalo kamu gamau(Biar aku inget kalau ultah hehe)</label>
-        <input type="date" name="Tanggal Lahir" id="tgl_lahir">
-        <div class="button-group">
-          <button type="button" class="btn btn-prev" onclick="prevStep('3-single')">Kembali</button>
-          <button type="button" class="btn btn-next" onclick="nextStep('3-single')">Lanjut 💖</button>
-        </div>
-      </div>
-
-      <div class="step" data-step="4-single">
-        <label for="kesibukan">4. Akhir-akhir ini lagi sibuk ngapain aja nih sehari-harinya?</label>
-        <input type="text" name="Kesibukan Saat Ini" id="kesibukan" placeholder="Contoh: magang or rebahan,produktif..." autocomplete="off">
-        <div class="button-group">
-          <button type="button" class="btn btn-prev" onclick="prevStep('4-single')">Kembali</button>
-          <button type="button" class="btn btn-next" onclick="nextStep('4-single')">Lanjut 💖</button>
-        </div>
-      </div>
-
-      <div class="step" data-step="5-single">
-        <label for="pesan-single">5. Pertanyaan terakhir... Boleh ya aku kenalan lebih dekat dan nge-chat kamu duluan? 😊</label>
-        <textarea name="Pesan & Restu Kenalan" id="pesan-single" placeholder="Tulis jawabanmu disini..."></textarea>
-        <div class="button-group">
-          <button type="button" class="btn btn-prev" onclick="prevStep('5-single')">Kembali</button>
-          <button type="submit" class="btn btn-next" style="background: linear-gradient(135deg, #ec4899, #db2777);">Kirim Jawaban 🚀</button>
-        </div>
-      </div>
-
-    </form>
-
-    <!-- Halaman Sukses -->
-    <div class="step" id="successStep">
-      <div class="success-box">
-        <div class="success-icon">
-          <i data-lucide="heart" size="36"></i>
-        </div>
-        <h2>Yeay, Terkirim! 🥰</h2>
-        <p class="subtitle" style="margin-top: 10px;">Makasih banyak udah meluangkan waktu buat isi. Jawabannya udah masuk ke email aku ya, nanti kita ngobrol-ngobrol lagi!</p>
-        <p class="subtitle" style="margin-top: 10px;">btw tq yak udh ingat aku masih kirain udah lupa hehe</p>
-      </div>
-    </div>
-
-  </div>
-
-  <script>
-    lucide.createIcons();
-
-    // Script Control Musik
-    const bgMusic = document.getElementById('bgMusic');
-    const musicBtn = document.getElementById('musicToggle');
-    let isMusicPlaying = false;
-
-    function playMusic() {
-      bgMusic.play().then(() => {
-        isMusicPlaying = true;
-        musicBtn.classList.add('playing');
-      }).catch(err => {
-        console.log("Autoplay blocked by browser:", err);
-      });
-    }
-
-    function toggleMusic() {
-      if (isMusicPlaying) {
-        bgMusic.pause();
-        isMusicPlaying = false;
-        musicBtn.classList.remove('playing');
-      } else {
-        playMusic();
-      }
-    }
-
-    // Script Animasi Heart Berjatuhan
-    function createHeart() {
-      const container = document.getElementById('hearts-container');
-      const heart = document.createElement('div');
-      heart.classList.add('heart-particle');
-      
-      const hearts = ['💖', '💕', '🌸', '✨', '💗', '🌷'];
-      heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
-      
-      heart.style.left = Math.random() * 100 + 'vw';
-      heart.style.animationDuration = Math.random() * 3 + 3 + 's';
-      heart.style.fontSize = Math.random() * 10 + 15 + 'px';
-      
-      container.appendChild(heart);
-
-      setTimeout(() => {
-        heart.remove();
-      }, 6000);
-    }
-
-    setInterval(createHeart, 300);
-
-    let currentBranch = 'single';
-
-    function updateProgress(stepName) {
-      let percent = 25;
-      if (stepName === 2) percent = 50;
-      if (String(stepName).includes('3')) percent = 75;
-      if (String(stepName).includes('4') || String(stepName).includes('5')) percent = 100;
-      document.getElementById('progressBar').style.width = percent + '%';
-    }
-
-    function showStep(stepId) {
-      document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
-      const activeEl = document.querySelector(`.step[data-step="${stepId}"]`);
-      if (activeEl) {
-        activeEl.classList.add('active');
-      }
-      updateProgress(stepId);
-    }
-
-    function selectOption(card, branch = null) {
-      if (branch) {
-        currentBranch = branch;
-      }
-      const grid = card.closest('.options-grid');
-      grid.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
-      card.classList.add('selected');
-      const radio = card.querySelector('input[type="radio"]');
-      if (radio) {
-        radio.checked = true;
-      }
-    }
-
-    function nextStep(current) {
-      if (!isMusicPlaying) {
-        playMusic();
-      }
-
-      const currentEl = document.querySelector(`.step[data-step="${current}"]`);
-      
-      if (currentEl) {
-        const input = currentEl.querySelector('input[type="text"], input[type="date"]');
-        if (input && input.hasAttribute('required') && !input.value.trim()) {
-          alert('Diisi dulu yaa namanya 😊');
-          input.focus();
-          return;
-        }
-
-        const radios = currentEl.querySelectorAll('input[type="radio"]');
-        if (radios.length > 0) {
-          const checked = Array.from(radios).some(r => r.checked);
-          if (!checked) {
-            alert('Pilih salah satu dulu yaa 😊');
-            return;
-          }
-        }
-      }
-
-      if (current === 1) {
-        showStep(2);
-      } else if (current === 2) {
-        if (currentBranch === 'taken') {
-          showStep('3-taken');
-        } else {
-          showStep('3-single');
-        }
-      } else if (current === '3-taken') {
-        showStep('4-taken');
-      } else if (current === '3-single') {
-        showStep('4-single');
-      } else if (current === '4-single') {
-        showStep('5-single');
-      }
-    }
-
-    function prevStep(current) {
-      if (current === 2) {
-        showStep(1);
-      } else if (current === '3-taken' || current === '3-single') {
-        showStep(2);
-      } else if (current === '4-taken') {
-        showStep('3-taken');
-      } else if (current === '4-single') {
-        showStep('3-single');
-      } else if (current === '5-single') {
-        showStep('4-single');
-      }
-    }
-
-    // Ajax Form Submit ke Formspree
-    document.getElementById('introForm').addEventListener('submit', async function(e) {
-      e.preventDefault();
-      
-      const form = e.target;
-      const data = new FormData(form);
-      const submitBtn = form.querySelector('button[type="submit"]');
-      
-      submitBtn.disabled = true;
-      submitBtn.innerText = "Mengirim...";
-
-      try {
-        const response = await fetch(form.action, {
-          method: form.method,
-          body: data,
-          headers: { 'Accept': 'application/json' }
-        });
-
-        if (response.ok) {
-          form.style.display = 'none';
-          document.querySelector('.progress-container').style.display = 'none';
-          document.getElementById('successStep').classList.add('active');
-        } else {
-          alert('Ups! Pastikan ID Formspree sudah kamu pasang dengan benar ya.');
-          submitBtn.disabled = false;
-          submitBtn.innerText = "Kirim Jawaban 🚀";
-        }
-      } catch (error) {
-        alert('Terjadi kesalahan jaringan.');
-        submitBtn.disabled = false;
-        submitBtn.innerText = "Kirim Jawaban 🚀";
-      }
-    });
-  </script>
-</body>
-</html>
+        <label>2. Pertanyaan penting
